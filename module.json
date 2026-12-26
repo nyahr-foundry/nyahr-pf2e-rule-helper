@@ -1,0 +1,93 @@
+{
+  "id": "nyahr-pf2e-rule-helper",
+  "title": "NYAHR PF2e Rule Helper",
+  "description": "Bilingual PF2e Rule Element authoring assistant for Foundry VTT v14 and Pathfinder 2e (8.x). Provides IME-friendly fuzzy autocomplete for selectors, @ roll data variables, {} dynamic injections, predicates, damage types, ActiveEffectLike paths, and JSON editing, plus live actor RollData/RollOptions sampling, a 40+ rule reference dictionary, template workshop, and live schema validation.",
+  "version": "1.0.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "NYAHR Foundry Team",
+      "url": "https://github.com/nyahr-foundry"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/nyahr-rule-helper.css"
+  ],
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "name": "简体中文",
+      "path": "lang/zh-CN.json"
+    },
+    {
+      "lang": "zh-Hans",
+      "name": "简体中文",
+      "path": "lang/zh-Hans.json"
+    },
+    {
+      "lang": "cn",
+      "name": "简体中文",
+      "path": "lang/cn.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.0.0",
+          "verified": "8.7.2"
+        }
+      }
+    ]
+  },
+  "flags": {
+    "nyahrHub": {
+      "category": "tools-perf",
+      "shortName": "Rule Helper",
+      "enShortName": "Rule Helper",
+      "shortNameKey": "NYAHR_RULE_HELPER.Hub.ShortName",
+      "icon": "fa-solid fa-code",
+      "accent": "#3b82f6",
+      "edition": "public",
+      "actions": [
+        {
+          "id": "open-workshop",
+          "label": "Open Rule Workshop",
+          "enLabel": "Open Rule Workshop",
+          "labelKey": "NYAHR_RULE_HELPER.Hub.Actions.OpenWorkshop",
+          "apiMethod": "openWorkshop",
+          "gmOnly": false
+        },
+        {
+          "id": "run-health-check",
+          "label": "Health Check",
+          "enLabel": "Health Check",
+          "labelKey": "NYAHR_RULE_HELPER.Hub.Actions.HealthCheck",
+          "apiMethod": "healthCheck",
+          "gmOnly": false
+        }
+      ]
+    }
+  },
+  "url": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper",
+  "manifest": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper/releases/latest/download/module.json",
+  "download": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper/releases/download/v1.0.1/module.zip",
+  "bugs": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper/issues",
+  "readme": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper#readme",
+  "license": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper/blob/main/LICENSE",
+  "changelog": "https://github.com/nyahr-foundry/nyahr-pf2e-rule-helper/releases"
+}

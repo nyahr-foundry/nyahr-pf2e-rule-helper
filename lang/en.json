@@ -1,0 +1,186 @@
+{
+  "NYAHR_RULE_HELPER": {
+    "Title": "NYAHR PF2e Rule Element Helper",
+    "Hub": {
+      "ShortName": "Rule Helper",
+      "Actions": {
+        "OpenWorkshop": "Open Rule Workshop",
+        "HealthCheck": "Health Check"
+      }
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "Enable Rule Element Autocomplete",
+        "Hint": "Enable bilingual autocomplete popovers in PF2e item sheet Rules tabs (selectors, @ variables, {} injections, predicates, damage types, and rule-specific fields)."
+      },
+      "BilingualRuleSelect": {
+        "Name": "Bilingual & Searchable Add-Rule Selector",
+        "Hint": "Display localized and English keys in the Add Rule Element dropdown with an inline search box."
+      },
+      "EnableJsonAssist": {
+        "Name": "Enable JSON Code Autocomplete & Live Validation",
+        "Hint": "Provide schema-aware autocompletion and real-time validation in raw JSON textareas and the CodeMirror 6 rule editor."
+      },
+      "EnableWorkshopBar": {
+        "Name": "Show Rule Workshop Toolbar",
+        "Hint": "Display the Template Workshop, Dictionary Reference, and Rule Lint buttons in the item sheet Rules tab."
+      },
+      "EnableLiveActorScan": {
+        "Name": "Scan Live Actor RollData & RollOptions",
+        "Hint": "Dynamically pull live values, custom lores, strikes, and roll options from the owning actor or selected token."
+      },
+      "MaxSuggestions": {
+        "Name": "Maximum Autocomplete Suggestions",
+        "Hint": "Maximum number of items rendered in the autocomplete popover (recommended: 12-40)."
+      }
+    },
+    "SettingsMenu": {
+      "Name": "Rule Helper Settings",
+      "Label": "Open Settings Panel",
+      "Hint": "Configure all autocomplete, selector, JSON validation, and catalog scanning options in a grouped panel.",
+      "WindowTitle": "Rule Element Helper Settings",
+      "WindowSubtitle": "Configure autocomplete, rule selector, JSON assist, and live catalog scanning."
+    },
+    "SettingsPanel": {
+      "Tabs": {
+        "Editing": "Editing & Toolbar",
+        "Suggestions": "Suggestions & Scan"
+      },
+      "TabDesc": {
+        "Editing": "Control autocomplete popovers, rule selection, JSON validation, and the workshop toolbar.",
+        "Suggestions": "Control live actor RollData scanning and suggestion list size."
+      },
+      "Sections": {
+        "CoreAssist": "Rule Editor Features",
+        "CatalogScan": "Live Catalog & Display"
+      },
+      "AutoSaveNote": "Changes save immediately.",
+      "ResetTab": "Reset Tab",
+      "ResetAll": "Reset All",
+      "Done": "Done",
+      "StateOn": "ON",
+      "StateOff": "OFF",
+      "GmOnly": "GM Only"
+    },
+    "Modes": {
+      "Default": "PF2e Rule Completion",
+      "Selector": "Selector",
+      "BaseSpeedSelector": "Base Speed Type (BaseSpeed)",
+      "SenseSelector": "Sense Type (Sense)",
+      "Formula": "Variables & Formulas (@ / {})",
+      "Predicate": "Predicates & Logic (Predicate)",
+      "DamageType": "Damage Type",
+      "IwrType": "Resistance / Weakness / Immunity (IWR)",
+      "AelPath": "Actor Data Path (ActiveEffectLike)",
+      "ItemAltProperty": "Item Alteration Property",
+      "DamageAltProperty": "Damage Alteration Property",
+      "AdjustStrikeProperty": "Adjust Strike Property",
+      "ItemType": "Item Type (itemType)",
+      "AelMode": "Modification Mode (mode)",
+      "Phase": "Execution Phase (phase)",
+      "ModifierType": "Modifier Type (type)",
+      "Uuid": "World & Compendium UUID",
+      "Trait": "PF2e Trait",
+      "NoteText": "Note Inline & Injection",
+      "StringInjection": "Dynamic String Injection ({...})",
+      "JsonCode": "Rule JSON Fields (Schema)",
+      "TriggerAtNote": "@ Inline Syntax & Variables",
+      "TriggerAtFormula": "@ Variables & Formulas",
+      "TriggerBrace": "{...} Dynamic String Injection",
+      "SchemaFields": "{ruleKey} · Schema Fields"
+    },
+    "Workshop": {
+      "ModalTitle": "PF2e Rule Element Workshop",
+      "TabTemplates": "Templates",
+      "TabDictionary": "Dictionary",
+      "SearchPlaceholder": "Search by keyword or slug (e.g. damage / off-guard / toggle / @item)...",
+      "FooterHint": "Tip: Click any entry to copy its PF2e slug; templates can be inserted directly into the current item.",
+      "TargetItem": "Item: {name}",
+      "TargetItemReadOnly": "Item: {name} (Read-Only)",
+      "NoTargetItem": "No item bound",
+      "InsertTemplateTitle": "Append this template to the current item's Rule Elements",
+      "InsertTemplateReadOnlyTitle": "Current item is read-only",
+      "DictTabs": {
+        "Selectors": "Selectors",
+        "AtVars": "@ Variables",
+        "Injections": "{} Injections",
+        "Predicates": "Predicates",
+        "Damage": "Damage & IWR",
+        "Paths": "AEL Paths & Alterations",
+        "Rules": "40+ Rule Schemas"
+      }
+    },
+    "Validation": {
+      "JsonSyntaxError": "JSON syntax error: {error}",
+      "MustBeObject": "Rule element must be a JSON object.",
+      "RootMustBeObject": "Rule element root must be an object `{ ... }`.",
+      "MissingKey": "Missing required field \"key\" (Rule Element type).",
+      "UnknownKeySuggestion": "Unrecognized rule key: \"{key}\" (did you mean \"{suggestion}\"?)",
+      "UnknownKey": "Unrecognized rule key: \"{key}\"",
+      "PredicateMustBeArray": "\"predicate\" must be an array (e.g. [\"target:condition:off-guard\"]).",
+      "FlatModifierMissingSelector": "FlatModifier is missing a valid \"selector\".",
+      "FlatModifierMissingValue": "FlatModifier is missing \"value\" (number or formula).",
+      "DamageTypeUseBraces": "damageType should use string injection \"{...}\" instead of numeric prefix \"@...\".",
+      "MissingField": "{key} is missing \"{field}\".",
+      "SelectorUseBraces": "To inject item ID in selector, use \"{item|_id}-damage\" instead of \"@\".",
+      "UnknownFieldSuggestion": "Unknown field \"{field}\" on {key} (did you mean \"{suggestion}\"?)",
+      "UnknownField": "Unknown field \"{field}\" is not in the {key} schema.",
+      "InvalidChoice": "Field \"{field}\" value \"{value}\" is not in allowed choices [{choices}]."
+    },
+    "UI": {
+      "WorkshopBtn": "Templates",
+      "DictBtn": "Dictionary",
+      "LintBtn": "Validate Rules",
+      "SearchRulePlaceholder": "Search rule element (e.g. FlatModifier, DamageDice, Resistance)...",
+      "NoMatches": "No matching entries",
+      "FooterHint": "↑↓ Navigate · Enter/Tab Insert · Esc Close · Ctrl+Space Trigger",
+      "BrowseAll": "Browse suggestions",
+      "CopySuccess": "Copied to clipboard: {text}",
+      "CopyFailed": "Clipboard access unavailable. Please copy manually.",
+      "InsertSuccess": "Inserted rule template: {name}",
+      "InsertFailed": "Failed to insert template: {error}",
+      "ReadOnlyNotice": "This item is read-only. You can copy JSON, but direct insertion is disabled.",
+      "LintAllOk": "Checked {count} rule element(s): no syntax or schema issues found.",
+      "LintSummary": "Checked {count} rule(s): {errors} error(s), {warnings} warning(s)",
+      "LiveValuePrefix": "Live",
+      "WorkshopTitle": "PF2e Rule Element Template Workshop",
+      "DictTitle": "PF2e Rule Element Reference",
+      "InsertBtn": "Insert",
+      "CopyJsonBtn": "Copy JSON",
+      "CopySlugBtn": "Copy",
+      "CopyKeyBtn": "Copy Key",
+      "CloseBtn": "Close",
+      "AllCategory": "All",
+      "EmptyPopoverMatch": "No entries matching \"{query}\". Try another keyword or alias.",
+      "AddRuleBtn": "Add",
+      "AddRuleBtnTitle": "Add this Rule Element directly to the current item",
+      "NoMatchingRules": "No matching rule elements found",
+      "NoMatchingRulesQuery": "No rule elements matching \"{query}\"",
+      "NoMatchingTemplatesQuery": "No rule templates matching \"{query}\"",
+      "NoMatchingEntriesQuery": "No entries matching \"{query}\"",
+      "BrandPill": "Rule Helper",
+      "LiveLinked": "Live: {actor}",
+      "AutocompleteReady": "Smart autocomplete ready",
+      "CtxChipTitle": "Type keywords or @ / { inside fields for autocomplete, or press Ctrl+Space",
+      "WorkshopBtnTitle": "Open PF2e Rule Element templates and insert in one click",
+      "DictBtnTitle": "Browse PF2e selectors, @ variables, {} injections, predicates, and 40+ rule schemas",
+      "LintBtnTitle": "Validate all Rule Elements on this item",
+      "FieldHintFormula": "Browse @ variables and formulas (or type @ / {, Ctrl+Space)",
+      "FieldHintPredicate": "Browse predicates and live actor RollOptions (Ctrl+Space)",
+      "FieldHintGeneric": "Browse autocomplete suggestions (Ctrl+Space)",
+      "FieldHintTagify": "Browse all available suggestions (or type directly / press Ctrl+Space)",
+      "CmSuggestBtn": "Suggest",
+      "CmSuggestTitle": "Open autocomplete suggestions (Ctrl+Space)",
+      "CmFormatBtn": "Format",
+      "CmFormatTitle": "Format and indent JSON",
+      "CmDictBtn": "Dictionary",
+      "CmDictTitle": "Open PF2e Rule Element Reference",
+      "CmFormatError": "Cannot format: invalid JSON syntax ({error})",
+      "SchemaValidBar": "Schema valid{ruleSuffix} · Type inside quotes or @ / { to autocomplete, Ctrl+Space to open",
+      "LintNoRules": "This item has no Rule Elements yet. Open Templates to insert one quickly.",
+      "LintErrorTag": "[Error]",
+      "LintWarningTag": "[Warn]",
+      "UnnamedRule": "Unnamed Rule"
+    }
+  }
+}

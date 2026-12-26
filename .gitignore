@@ -1,0 +1,45 @@
+# Operating System Artifacts
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Node.js Dependencies and Logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# Release and Build Outputs
+dist/
+dist-public/
+release-artifacts/
+*.zip
+*.tgz
+
+# Environment Variables and Local Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Foundry VTT Local Runtime and Temp Files
+user-calibrations.json
+*.local.json
+*.bak
+*.tmp
+*.log
+packs/*/LOCK
+packs/*/LOG
+packs/*/LOG.old
+
+# Editor and IDE Caches
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~

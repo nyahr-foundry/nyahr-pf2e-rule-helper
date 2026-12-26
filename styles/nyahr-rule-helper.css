@@ -1,0 +1,2174 @@
+/* ============================================================================
+ * NYAHR PF2e Rule Element Bilingual Helper
+ * Scoped strictly under .nyahr-rh-* to avoid polluting Foundry / PF2e sheet styles.
+ * Supports:
+ *  1. Standalone Foundry v14 Light (.theme-light) and Dark (.theme-dark) themes
+ *  2. NYAHR Tactical UI — all 6 Dark Presets via --nyahr-theme-* live tokens
+ *  3. NYAHR Tactical UI — Light Theme (body.nyahr-ui-active.nyahr-ui-accent-blue-archive)
+ * ============================================================================ */
+
+:root {
+  --nyahr-rh-bg: #faf7f2;
+  --nyahr-rh-bg-elev: #ffffff;
+  --nyahr-rh-bg-subtle: #f1ece2;
+  --nyahr-rh-bg-hover: rgba(122, 35, 32, 0.08);
+  --nyahr-rh-bg-input: #ffffff;
+  --nyahr-rh-bg-glass: rgba(12, 14, 20, 0.56);
+  --nyahr-rh-border-subtle: #dfd7c9;
+  --nyahr-rh-border: #cfc5b4;
+  --nyahr-rh-border-strong: #9f8c70;
+  --nyahr-rh-ink-bright: #1a1510;
+  --nyahr-rh-text: #221d17;
+  --nyahr-rh-ink-secondary: #4a4136;
+  --nyahr-rh-text-muted: #655b4e;
+  --nyahr-rh-accent: #7a2320;
+  --nyahr-rh-accent-bright: #982d29;
+  --nyahr-rh-accent-soft: rgba(122, 35, 32, 0.11);
+  --nyahr-rh-accent-border: rgba(122, 35, 32, 0.38);
+  --nyahr-rh-accent-glow: rgba(122, 35, 32, 0.22);
+  --nyahr-rh-accent-ink: #ffffff;
+  --nyahr-rh-brass: #b45309;
+  --nyahr-rh-brass-soft: rgba(217, 119, 6, 0.12);
+  --nyahr-rh-brass-border: rgba(217, 119, 6, 0.55);
+  --nyahr-rh-emerald: #0e7a4b;
+  --nyahr-rh-emerald-soft: rgba(16, 150, 95, 0.10);
+  --nyahr-rh-emerald-border: rgba(16, 150, 95, 0.50);
+  --nyahr-rh-crimson: #b91c1c;
+  --nyahr-rh-crimson-soft: rgba(190, 42, 42, 0.10);
+  --nyahr-rh-crimson-border: rgba(190, 42, 42, 0.55);
+  --nyahr-rh-violet: #6d28d9;
+  --nyahr-rh-violet-soft: rgba(124, 58, 237, 0.14);
+  --nyahr-rh-code-bg: #ece5d8;
+  --nyahr-rh-code-text: #5b1714;
+  --nyahr-rh-mark-bg: rgba(234, 179, 8, 0.34);
+  --nyahr-rh-mark-ink: inherit;
+  --nyahr-rh-shadow: 0 12px 32px rgba(24, 18, 12, 0.24), 0 2px 8px rgba(24, 18, 12, 0.12);
+  --nyahr-rh-font-ui: var(--font-sans, "Signika", "Microsoft YaHei", sans-serif);
+  --nyahr-rh-font-body: var(--font-sans, "Signika", "Microsoft YaHei", sans-serif);
+  --nyahr-rh-font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --nyahr-rh-scroll-track: #ebe4d7;
+  --nyahr-rh-scroll-thumb: #bda98c;
+  --nyahr-rh-scroll-thumb-hover: #9f8c70;
+}
+
+/* Dark Mode (Standalone Dark + Live --nyahr-theme-* Token Contract for 6 Tactical Presets) */
+.nyahr-rh-dark,
+.theme-dark .nyahr-rh-toolbar,
+.theme-dark .nyahr-rh-rule-picker-bar,
+.theme-dark .nyahr-rh-lint-report,
+.theme-dark .nyahr-rh-json-status,
+.theme-dark .nyahr-rh-cm-bar,
+.theme-dark .nyahr-rh-field-trigger,
+.theme-dark .nyahr-rh-json-textarea {
+  --nyahr-rh-bg: var(--nyahr-theme-bg-chassis, #1e2028);
+  --nyahr-rh-bg-elev: var(--nyahr-theme-bg-panel, #262934);
+  --nyahr-rh-bg-subtle: var(--nyahr-theme-bg-deep, #181a21);
+  --nyahr-rh-bg-hover: var(--nyahr-theme-bg-hover, #2f3344);
+  --nyahr-rh-bg-input: var(--nyahr-theme-bg-input, #14161d);
+  --nyahr-rh-bg-glass: var(--nyahr-theme-bg-glass, rgba(10, 14, 20, 0.80));
+  --nyahr-rh-border-subtle: var(--nyahr-theme-border-subtle, #2a2e3d);
+  --nyahr-rh-border: var(--nyahr-theme-border, #3a3f52);
+  --nyahr-rh-border-strong: var(--nyahr-theme-border-strong, #5c6480);
+  --nyahr-rh-ink-bright: var(--nyahr-theme-ink-bright, #f4f6fc);
+  --nyahr-rh-text: var(--nyahr-theme-ink, #eceef5);
+  --nyahr-rh-ink-secondary: var(--nyahr-theme-ink-secondary, #b5bdd3);
+  --nyahr-rh-text-muted: var(--nyahr-theme-ink-muted, #9fa6bc);
+  --nyahr-rh-accent: var(--nyahr-theme-accent, #d89b48);
+  --nyahr-rh-accent-bright: var(--nyahr-theme-accent-bright, #f3c474);
+  --nyahr-rh-accent-soft: var(--nyahr-theme-accent-dim, rgba(216, 155, 72, 0.16));
+  --nyahr-rh-accent-border: var(--nyahr-theme-accent-border, rgba(216, 155, 72, 0.45));
+  --nyahr-rh-accent-glow: var(--nyahr-theme-accent-glow, rgba(216, 155, 72, 0.28));
+  --nyahr-rh-accent-ink: var(--nyahr-theme-bg-void, #0b0e14);
+  --nyahr-rh-brass: var(--nyahr-theme-brass-bright, #fcd34d);
+  --nyahr-rh-brass-core: var(--nyahr-theme-brass, #e0a43b);
+  --nyahr-rh-brass-soft: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.15));
+  --nyahr-rh-brass-border: var(--nyahr-theme-brass-border, rgba(224, 164, 59, 0.46));
+  --nyahr-rh-emerald: var(--nyahr-theme-emerald, #6ee7b7);
+  --nyahr-rh-emerald-soft: color-mix(in srgb, var(--nyahr-theme-emerald, #34d399) 14%, transparent);
+  --nyahr-rh-emerald-border: color-mix(in srgb, var(--nyahr-theme-emerald, #34d399) 46%, transparent);
+  --nyahr-rh-crimson: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 68%, #ffffff);
+  --nyahr-rh-crimson-soft: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 16%, transparent);
+  --nyahr-rh-crimson-border: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 50%, transparent);
+  --nyahr-rh-violet: var(--nyahr-theme-violet, #c4b5fd);
+  --nyahr-rh-violet-soft: color-mix(in srgb, var(--nyahr-theme-violet, #a78bfa) 16%, transparent);
+  --nyahr-rh-code-bg: var(--nyahr-theme-bg-input, #14161d);
+  --nyahr-rh-code-text: var(--nyahr-theme-brass-bright, #f3c474);
+  --nyahr-rh-mark-bg: var(--nyahr-theme-brass-dim, rgba(234, 179, 8, 0.30));
+  --nyahr-rh-mark-ink: var(--nyahr-theme-ink-bright, #ffffff);
+  --nyahr-rh-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), 0 0 0 1px var(--nyahr-theme-border-subtle, #2a2e3d);
+  --nyahr-rh-font-ui: var(--nyahr-theme-font-ui, var(--font-sans, "Signika", "Microsoft YaHei", sans-serif));
+  --nyahr-rh-font-body: var(--nyahr-theme-font-body, var(--font-sans, "Signika", "Microsoft YaHei", sans-serif));
+  --nyahr-rh-font-mono: var(--nyahr-theme-font-mono, "Cascadia Code", "Consolas", ui-monospace, monospace);
+  --nyahr-rh-scroll-track: var(--nyahr-theme-bg-void, #0b0e14);
+  --nyahr-rh-scroll-thumb: var(--nyahr-theme-border-strong, #5c6480);
+  --nyahr-rh-scroll-thumb-hover: var(--nyahr-theme-accent, #d89b48);
+}
+
+/* Foundry v14 standalone places .theme-dark on <body> while PF2e Item Sheets use .theme-light inside.
+ * Restore standalone parchment tokens whenever nyahr-tactical-ui is NOT active. */
+.theme-light .nyahr-rh-toolbar,
+.theme-light .nyahr-rh-rule-picker-bar,
+.theme-light .nyahr-rh-lint-report,
+.theme-light .nyahr-rh-json-status,
+.theme-light .nyahr-rh-cm-bar,
+.theme-light .nyahr-rh-field-trigger,
+.theme-light .nyahr-rh-json-textarea {
+  --nyahr-rh-bg: #faf7f2;
+  --nyahr-rh-bg-elev: #ffffff;
+  --nyahr-rh-bg-subtle: #f1ece2;
+  --nyahr-rh-bg-hover: rgba(122, 35, 32, 0.08);
+  --nyahr-rh-bg-input: #ffffff;
+  --nyahr-rh-bg-glass: rgba(12, 14, 20, 0.56);
+  --nyahr-rh-border-subtle: #dfd7c9;
+  --nyahr-rh-border: #cfc5b4;
+  --nyahr-rh-border-strong: #9f8c70;
+  --nyahr-rh-ink-bright: #1a1510;
+  --nyahr-rh-text: #221d17;
+  --nyahr-rh-ink-secondary: #4a4136;
+  --nyahr-rh-text-muted: #655b4e;
+  --nyahr-rh-accent: #7a2320;
+  --nyahr-rh-accent-bright: #982d29;
+  --nyahr-rh-accent-soft: rgba(122, 35, 32, 0.11);
+  --nyahr-rh-accent-border: rgba(122, 35, 32, 0.38);
+  --nyahr-rh-accent-glow: rgba(122, 35, 32, 0.22);
+  --nyahr-rh-accent-ink: #ffffff;
+  --nyahr-rh-brass: #b45309;
+  --nyahr-rh-brass-soft: rgba(217, 119, 6, 0.12);
+  --nyahr-rh-brass-border: rgba(217, 119, 6, 0.55);
+  --nyahr-rh-emerald: #0e7a4b;
+  --nyahr-rh-emerald-soft: rgba(16, 150, 95, 0.10);
+  --nyahr-rh-emerald-border: rgba(16, 150, 95, 0.50);
+  --nyahr-rh-crimson: #b91c1c;
+  --nyahr-rh-crimson-soft: rgba(190, 42, 42, 0.10);
+  --nyahr-rh-crimson-border: rgba(190, 42, 42, 0.55);
+  --nyahr-rh-violet: #6d28d9;
+  --nyahr-rh-violet-soft: rgba(124, 58, 237, 0.14);
+  --nyahr-rh-code-bg: #ece5d8;
+  --nyahr-rh-code-text: #5b1714;
+  --nyahr-rh-mark-bg: rgba(234, 179, 8, 0.34);
+  --nyahr-rh-mark-ink: inherit;
+  --nyahr-rh-shadow: 0 12px 32px rgba(24, 18, 12, 0.24), 0 2px 8px rgba(24, 18, 12, 0.12);
+  --nyahr-rh-scroll-track: #ebe4d7;
+  --nyahr-rh-scroll-thumb: #bda98c;
+  --nyahr-rh-scroll-thumb-hover: #9f8c70;
+}
+
+/* --------------------------------------------------------------------------
+ * Floating Autocomplete Popover
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-popover {
+  position: fixed;
+  z-index: 100080;
+  display: none;
+  flex-direction: column;
+  max-height: 360px;
+  background: var(--nyahr-rh-bg);
+  color: var(--nyahr-rh-text);
+  border: 1px solid var(--nyahr-rh-border-strong);
+  border-radius: 8px;
+  box-shadow: var(--nyahr-rh-shadow);
+  font-family: var(--nyahr-rh-font-body);
+  font-size: 12.5px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.nyahr-rh-pop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--nyahr-rh-bg-subtle);
+  border-bottom: 1px solid var(--nyahr-rh-border);
+  font-size: 11.5px;
+}
+
+.nyahr-rh-pop-title {
+  font-family: var(--nyahr-rh-font-ui);
+  font-weight: 700;
+  color: var(--nyahr-rh-accent);
+  letter-spacing: 0.01em;
+}
+
+.nyahr-rh-pop-count {
+  color: var(--nyahr-rh-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nyahr-rh-pop-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 8px;
+  background: var(--nyahr-rh-bg);
+  border-bottom: 1px solid var(--nyahr-rh-border);
+}
+
+.nyahr-rh-cat-chip {
+  appearance: none;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-elev);
+  color: var(--nyahr-rh-text-muted);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.nyahr-rh-cat-chip:hover {
+  border-color: var(--nyahr-rh-accent-border);
+  background: var(--nyahr-rh-bg-hover);
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-cat-chip.is-active {
+  background: var(--nyahr-rh-accent);
+  border-color: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-ink);
+  font-weight: 700;
+}
+
+.nyahr-rh-pop-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px;
+  max-height: 256px;
+}
+
+.nyahr-rh-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 90ms ease, border-color 90ms ease;
+}
+
+.nyahr-rh-item + .nyahr-rh-item {
+  margin-top: 2px;
+}
+
+.nyahr-rh-item.is-selected,
+.nyahr-rh-item:hover {
+  background: var(--nyahr-rh-accent-soft);
+  border-color: var(--nyahr-rh-accent-border);
+}
+
+.nyahr-rh-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nyahr-rh-slug {
+  font-family: var(--nyahr-rh-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--nyahr-rh-code-bg);
+  color: var(--nyahr-rh-code-text);
+  border: 1px solid var(--nyahr-rh-border-subtle);
+  word-break: break-all;
+}
+
+.nyahr-rh-zh {
+  font-weight: 600;
+  color: var(--nyahr-rh-ink-bright);
+  font-size: 12.5px;
+}
+
+.nyahr-rh-item-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nyahr-rh-live-val {
+  font-family: var(--nyahr-rh-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--nyahr-rh-emerald-soft);
+  color: var(--nyahr-rh-emerald);
+  border: 1px solid var(--nyahr-rh-emerald-border);
+}
+
+.nyahr-rh-badge {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nyahr-rh-color-gold { background: rgba(198, 138, 22, 0.16); color: #9c6706; }
+.nyahr-rh-color-crimson { background: rgba(190, 42, 42, 0.14); color: #a62020; }
+.nyahr-rh-color-orange { background: rgba(214, 98, 26, 0.15); color: #b54708; }
+.nyahr-rh-color-emerald { background: rgba(16, 150, 95, 0.15); color: #0b7a4b; }
+.nyahr-rh-color-teal { background: rgba(13, 148, 136, 0.15); color: #0f766e; }
+.nyahr-rh-color-sky { background: rgba(2, 132, 199, 0.14); color: #0369a1; }
+.nyahr-rh-color-violet { background: var(--nyahr-rh-violet-soft); color: var(--nyahr-rh-violet); }
+.nyahr-rh-color-cyan { background: rgba(8, 145, 178, 0.14); color: #0e7490; }
+.nyahr-rh-color-amber { background: rgba(217, 119, 6, 0.16); color: #92400e; }
+.nyahr-rh-color-rose { background: rgba(225, 29, 72, 0.14); color: #be123c; }
+
+.nyahr-rh-dark .nyahr-rh-color-gold,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-gold {
+  background: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.18));
+  color: var(--nyahr-theme-brass-bright, #f6c453);
+}
+.nyahr-rh-dark .nyahr-rh-color-crimson,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-crimson {
+  background: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 18%, transparent);
+  color: #fca5a5;
+}
+.nyahr-rh-dark .nyahr-rh-color-orange,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-orange {
+  background: rgba(251, 146, 60, 0.16);
+  color: #fba369;
+}
+.nyahr-rh-dark .nyahr-rh-color-emerald,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-emerald {
+  background: color-mix(in srgb, var(--nyahr-theme-emerald, #34d399) 16%, transparent);
+  color: var(--nyahr-theme-emerald, #6ee7b7);
+}
+.nyahr-rh-dark .nyahr-rh-color-teal,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-teal {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+.nyahr-rh-dark .nyahr-rh-color-sky,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-sky {
+  background: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.16));
+  color: var(--nyahr-theme-accent-bright, #7dd3fc);
+}
+.nyahr-rh-dark .nyahr-rh-color-violet,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-violet {
+  background: color-mix(in srgb, var(--nyahr-theme-violet, #a78bfa) 18%, transparent);
+  color: var(--nyahr-theme-violet, #c4b5fd);
+}
+.nyahr-rh-dark .nyahr-rh-color-cyan,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-cyan {
+  background: rgba(34, 211, 238, 0.15);
+  color: #67e8f9;
+}
+.nyahr-rh-dark .nyahr-rh-color-amber,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-amber {
+  background: var(--nyahr-theme-brass-dim, rgba(245, 158, 11, 0.16));
+  color: var(--nyahr-theme-brass-bright, #fcd34d);
+}
+.nyahr-rh-dark .nyahr-rh-color-rose,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-color-rose {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+}
+
+.nyahr-rh-desc {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--nyahr-rh-text-muted);
+  line-height: 1.35;
+}
+
+.nyahr-rh-mark {
+  background: var(--nyahr-rh-mark-bg);
+  color: var(--nyahr-rh-mark-ink);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.nyahr-rh-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--nyahr-rh-text-muted);
+  font-size: 12px;
+}
+
+.nyahr-rh-pop-footer {
+  padding: 5px 10px;
+  font-size: 10.5px;
+  color: var(--nyahr-rh-text-muted);
+  background: var(--nyahr-rh-bg-subtle);
+  border-top: 1px solid var(--nyahr-rh-border);
+}
+
+/* --------------------------------------------------------------------------
+ * Inline Field Trigger Button & JSON Textarea
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-rel-host {
+  position: relative;
+}
+
+.nyahr-rh-field-trigger {
+  flex: 0 0 auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  margin-left: 3px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--nyahr-rh-border);
+  border-radius: 4px;
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-accent);
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.nyahr-rh-field-trigger:hover {
+  opacity: 1;
+  background: var(--nyahr-rh-accent-soft);
+  border-color: var(--nyahr-rh-accent-border);
+}
+
+.attached-input > .nyahr-rh-field-trigger {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  margin-left: 0;
+}
+
+.nyahr-rh-enhanced-tagify,
+.attached-input > input.nyahr-rh-enhanced-input {
+  padding-right: 28px !important;
+}
+
+.nyahr-rh-json-textarea {
+  font-family: var(--nyahr-rh-font-mono);
+  background: var(--nyahr-rh-bg-input);
+  color: var(--nyahr-rh-text);
+  border: 1px solid var(--nyahr-rh-border-strong);
+  border-radius: 5px;
+}
+
+/* --------------------------------------------------------------------------
+ * Rules Tab Workshop Toolbar & Lint Report
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  margin: 4px 0 8px;
+  border: 1px solid var(--nyahr-rh-border);
+  border-radius: 6px;
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-text);
+  font-family: var(--nyahr-rh-font-body);
+  font-size: 12px;
+}
+
+.nyahr-rh-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nyahr-rh-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-ink);
+  font-family: var(--nyahr-rh-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nyahr-rh-ctx-chip {
+  font-size: 11.5px;
+  color: var(--nyahr-rh-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.nyahr-rh-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nyahr-rh-tool-btn,
+.nyahr-rh-mini-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px !important;
+  border: 1px solid var(--nyahr-rh-border-strong);
+  border-radius: 5px;
+  background: var(--nyahr-rh-bg-elev);
+  color: var(--nyahr-rh-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.nyahr-rh-tool-btn:hover,
+.nyahr-rh-mini-btn:hover {
+  background: var(--nyahr-rh-accent-soft);
+  border-color: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-bright);
+}
+
+.nyahr-rh-lint-report {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-family: var(--nyahr-rh-font-body);
+  font-size: 12px;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-elev);
+  color: var(--nyahr-rh-text);
+}
+
+.nyahr-rh-lint-report.is-ok {
+  border-color: var(--nyahr-rh-emerald-border);
+  background: var(--nyahr-rh-emerald-soft);
+}
+
+.nyahr-rh-lint-report.is-warn {
+  border-color: var(--nyahr-rh-brass-border);
+  background: var(--nyahr-rh-brass-soft);
+}
+
+.nyahr-rh-lint-report.is-error {
+  border-color: var(--nyahr-rh-crimson-border);
+  background: var(--nyahr-rh-crimson-soft);
+}
+
+.nyahr-rh-lint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-lint-close {
+  flex: 0 0 auto !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--nyahr-rh-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 !important;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nyahr-rh-lint-close:hover {
+  color: var(--nyahr-rh-ink-bright);
+  background: var(--nyahr-rh-bg-hover) !important;
+}
+
+.nyahr-rh-lint-body {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--nyahr-rh-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nyahr-rh-lint-row strong {
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-err-line { color: var(--nyahr-rh-crimson); }
+.nyahr-rh-warn-line { color: var(--nyahr-rh-brass); }
+
+/* --------------------------------------------------------------------------
+ * JSON Validation & CodeMirror 6 Helper Bar
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-cm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 6px 0;
+  border: 1px solid var(--nyahr-rh-border);
+  border-radius: 6px;
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-text);
+  font-family: var(--nyahr-rh-font-body);
+}
+
+.nyahr-rh-cm-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.nyahr-rh-json-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 4px 8px;
+  margin-top: 4px;
+  border-radius: 5px;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-text-muted);
+}
+
+.nyahr-rh-cm-bar .nyahr-rh-json-status {
+  margin-top: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.nyahr-rh-json-status.is-ok {
+  color: var(--nyahr-rh-emerald);
+  border-color: var(--nyahr-rh-emerald-border);
+}
+
+.nyahr-rh-json-status.is-warn {
+  border-color: var(--nyahr-rh-brass-border);
+}
+
+.nyahr-rh-json-status.is-error {
+  border-color: var(--nyahr-rh-crimson-border);
+}
+
+/* --------------------------------------------------------------------------
+ * Bilingual Searchable Add-Rule-Element Picker
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-rule-picker-bar {
+  margin: 8px 0 4px;
+  font-family: var(--nyahr-rh-font-body);
+}
+
+.nyahr-rh-rule-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nyahr-rh-search-ico {
+  position: absolute;
+  left: 9px;
+  color: var(--nyahr-rh-text-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.nyahr-rh-rule-search-input {
+  width: 100%;
+  height: 28px;
+  padding: 2px 10px 2px 28px !important;
+  border: 1px solid var(--nyahr-rh-border-strong) !important;
+  border-radius: 6px !important;
+  background: var(--nyahr-rh-bg-input) !important;
+  color: var(--nyahr-rh-text) !important;
+  font-size: 12px !important;
+}
+
+.nyahr-rh-rule-search-input:focus {
+  outline: none;
+  border-color: var(--nyahr-rh-accent) !important;
+  box-shadow: 0 0 0 2px var(--nyahr-rh-accent-soft);
+}
+
+.nyahr-rh-rule-search-input::placeholder {
+  color: var(--nyahr-rh-text-muted) !important;
+  opacity: 0.85;
+}
+
+.nyahr-rh-rule-search-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 4px);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 60;
+  background: var(--nyahr-rh-bg);
+  color: var(--nyahr-rh-text);
+  border: 1px solid var(--nyahr-rh-border-strong);
+  border-radius: 7px;
+  box-shadow: var(--nyahr-rh-shadow);
+  padding: 4px;
+}
+
+.nyahr-rh-picker-row {
+  padding: 6px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 90ms ease, border-color 90ms ease;
+}
+
+.nyahr-rh-picker-row.is-selected,
+.nyahr-rh-picker-row:hover {
+  background: var(--nyahr-rh-accent-soft);
+  border-color: var(--nyahr-rh-accent-border);
+}
+
+.nyahr-rh-picker-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nyahr-rh-picker-zh {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--nyahr-rh-ink-bright);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nyahr-rh-picker-add-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin-left: auto;
+  height: 22px;
+  padding: 0 9px !important;
+  border-radius: 4px;
+  border: 1px solid var(--nyahr-rh-accent);
+  background: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.nyahr-rh-picker-add-btn:hover {
+  background: var(--nyahr-rh-accent-bright);
+  border-color: var(--nyahr-rh-accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+ * Workshop & Dictionary Modal Overlay (Zero backdrop-filter for 60fps UI)
+ * -------------------------------------------------------------------------- */
+.nyahr-rh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--nyahr-rh-bg-glass);
+  padding: 20px;
+}
+
+.nyahr-rh-modal {
+  width: min(860px, 94vw);
+  height: min(680px, 88vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--nyahr-rh-bg);
+  color: var(--nyahr-rh-text);
+  border: 1px solid var(--nyahr-rh-border-strong);
+  border-radius: 10px;
+  box-shadow: var(--nyahr-rh-shadow);
+  overflow: hidden;
+  font-family: var(--nyahr-rh-font-body);
+}
+
+.nyahr-rh-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--nyahr-rh-bg-subtle);
+  border-bottom: 1px solid var(--nyahr-rh-border);
+}
+
+.nyahr-rh-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--nyahr-rh-accent);
+}
+
+.nyahr-rh-modal-title {
+  font-family: var(--nyahr-rh-font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--nyahr-rh-accent);
+  white-space: nowrap;
+}
+
+.nyahr-rh-modal-target {
+  font-size: 11.5px;
+  color: var(--nyahr-rh-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nyahr-rh-modal-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--nyahr-rh-bg);
+  border: 1px solid var(--nyahr-rh-border);
+}
+
+.nyahr-rh-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--nyahr-rh-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.nyahr-rh-tab-btn:hover {
+  background: var(--nyahr-rh-bg-hover);
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-tab-btn.is-active {
+  background: var(--nyahr-rh-accent);
+  border-color: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-ink);
+  font-weight: 700;
+}
+
+.nyahr-rh-modal-close {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--nyahr-rh-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 7px;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.nyahr-rh-modal-close:hover {
+  background: var(--nyahr-rh-bg-hover);
+  border-color: var(--nyahr-rh-border);
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-modal-controls {
+  padding: 10px 14px 8px;
+  background: var(--nyahr-rh-bg);
+  border-bottom: 1px solid var(--nyahr-rh-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nyahr-rh-modal-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nyahr-rh-modal-search-box i {
+  position: absolute;
+  left: 10px;
+  color: var(--nyahr-rh-text-muted);
+  pointer-events: none;
+}
+
+.nyahr-rh-modal-search {
+  width: 100%;
+  height: 32px;
+  padding: 4px 12px 4px 32px !important;
+  border: 1px solid var(--nyahr-rh-border-strong) !important;
+  border-radius: 7px !important;
+  background: var(--nyahr-rh-bg-input) !important;
+  color: var(--nyahr-rh-text) !important;
+  font-size: 13px !important;
+}
+
+.nyahr-rh-modal-search:focus {
+  outline: none;
+  border-color: var(--nyahr-rh-accent) !important;
+  box-shadow: 0 0 0 2px var(--nyahr-rh-accent-soft);
+}
+
+.nyahr-rh-modal-search::placeholder {
+  color: var(--nyahr-rh-text-muted) !important;
+  opacity: 0.85;
+}
+
+.nyahr-rh-modal-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nyahr-rh-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+.nyahr-rh-tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 10px;
+}
+
+.nyahr-rh-tpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-elev);
+  transition: border-color 110ms ease;
+}
+
+.nyahr-rh-tpl-card:hover {
+  border-color: var(--nyahr-rh-accent-border);
+}
+
+.nyahr-rh-tpl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nyahr-rh-tpl-name {
+  font-family: var(--nyahr-rh-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nyahr-rh-ink-bright);
+}
+
+.nyahr-rh-tpl-en {
+  font-size: 11px;
+  color: var(--nyahr-rh-text-muted);
+}
+
+.nyahr-rh-tpl-cat {
+  color: var(--nyahr-rh-accent);
+  font-weight: 600;
+}
+
+.nyahr-rh-tpl-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nyahr-rh-btn-primary,
+.nyahr-rh-btn-secondary,
+.nyahr-rh-copy-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.nyahr-rh-btn-primary {
+  border: 1px solid var(--nyahr-rh-accent);
+  background: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-ink);
+  font-weight: 700;
+}
+
+.nyahr-rh-btn-primary:hover:not(:disabled) {
+  background: var(--nyahr-rh-accent-bright);
+  border-color: var(--nyahr-rh-accent-bright);
+}
+
+.nyahr-rh-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nyahr-rh-btn-secondary,
+.nyahr-rh-copy-mini {
+  border: 1px solid var(--nyahr-rh-border-strong);
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-text);
+}
+
+.nyahr-rh-btn-secondary:hover,
+.nyahr-rh-copy-mini:hover {
+  background: var(--nyahr-rh-accent-soft);
+  border-color: var(--nyahr-rh-accent);
+  color: var(--nyahr-rh-accent-bright);
+}
+
+.nyahr-rh-tpl-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nyahr-rh-ink-secondary);
+  line-height: 1.4;
+}
+
+.nyahr-rh-tpl-code {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--nyahr-rh-border-subtle);
+  background: var(--nyahr-rh-code-bg);
+  color: var(--nyahr-rh-code-text);
+  font-family: var(--nyahr-rh-font-mono);
+  font-size: 11px;
+  line-height: 1.42;
+  max-height: 165px;
+  overflow: auto;
+  white-space: pre !important;
+}
+
+.nyahr-rh-tpl-code code {
+  display: block !important;
+  white-space: pre !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+}
+
+.nyahr-rh-dict-list,
+.nyahr-rh-rule-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nyahr-rh-dict-row {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-elev);
+  cursor: pointer;
+  transition: border-color 110ms ease, background 110ms ease;
+}
+
+.nyahr-rh-dict-row:hover {
+  border-color: var(--nyahr-rh-accent-border);
+  background: var(--nyahr-rh-accent-soft);
+}
+
+.nyahr-rh-dict-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nyahr-rh-schema-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.nyahr-rh-schema-chip {
+  font-family: var(--nyahr-rh-font-mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--nyahr-rh-border);
+  background: var(--nyahr-rh-bg-subtle);
+  color: var(--nyahr-rh-text-muted);
+}
+
+.nyahr-rh-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--nyahr-rh-bg-subtle);
+  border-top: 1px solid var(--nyahr-rh-border);
+}
+
+.nyahr-rh-modal-hint {
+  font-size: 11.5px;
+  color: var(--nyahr-rh-text-muted);
+}
+
+/* Custom Scrollbars for All Rule Helper Scrollable Surfaces */
+.nyahr-rh-pop-list,
+.nyahr-rh-rule-search-dropdown,
+.nyahr-rh-modal-body,
+.nyahr-rh-tpl-code,
+.nyahr-rh-json-textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nyahr-rh-scroll-thumb) var(--nyahr-rh-scroll-track);
+}
+
+.nyahr-rh-pop-list::-webkit-scrollbar,
+.nyahr-rh-rule-search-dropdown::-webkit-scrollbar,
+.nyahr-rh-modal-body::-webkit-scrollbar,
+.nyahr-rh-tpl-code::-webkit-scrollbar,
+.nyahr-rh-json-textarea::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.nyahr-rh-pop-list::-webkit-scrollbar-track,
+.nyahr-rh-rule-search-dropdown::-webkit-scrollbar-track,
+.nyahr-rh-modal-body::-webkit-scrollbar-track,
+.nyahr-rh-tpl-code::-webkit-scrollbar-track,
+.nyahr-rh-json-textarea::-webkit-scrollbar-track {
+  background: var(--nyahr-rh-scroll-track);
+  border-radius: 4px;
+}
+
+.nyahr-rh-pop-list::-webkit-scrollbar-thumb,
+.nyahr-rh-rule-search-dropdown::-webkit-scrollbar-thumb,
+.nyahr-rh-modal-body::-webkit-scrollbar-thumb,
+.nyahr-rh-tpl-code::-webkit-scrollbar-thumb,
+.nyahr-rh-json-textarea::-webkit-scrollbar-thumb {
+  background: var(--nyahr-rh-scroll-thumb);
+  border-radius: 4px;
+}
+
+.nyahr-rh-pop-list::-webkit-scrollbar-thumb:hover,
+.nyahr-rh-rule-search-dropdown::-webkit-scrollbar-thumb:hover,
+.nyahr-rh-modal-body::-webkit-scrollbar-thumb:hover,
+.nyahr-rh-tpl-code::-webkit-scrollbar-thumb:hover,
+.nyahr-rh-json-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--nyahr-rh-scroll-thumb-hover);
+}
+
+/* ============================================================================
+ * NYAHR Tactical UI — All 6 Dark Presets Live Token Sync
+ * Overrides PF2e .theme-light inside dark-skinned Item Sheets and synchronizes
+ * all surfaces with active preset (--nyahr-theme-*) cleanly above 09-compat.css.
+ * ============================================================================ */
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-popover,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-modal-backdrop,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-modal,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-toolbar,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-picker-bar,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-lint-report,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-json-status,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-cm-bar,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-field-trigger,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-json-textarea {
+  --nyahr-rh-bg: var(--nyahr-theme-bg-chassis, #0f151f);
+  --nyahr-rh-bg-elev: var(--nyahr-theme-bg-panel, #131b26);
+  --nyahr-rh-bg-subtle: var(--nyahr-theme-bg-deep, #0b1017);
+  --nyahr-rh-bg-hover: var(--nyahr-theme-bg-hover, #1f2b3d);
+  --nyahr-rh-bg-input: var(--nyahr-theme-bg-input, #090e15);
+  --nyahr-rh-bg-glass: var(--nyahr-theme-bg-glass, rgba(8, 12, 19, 0.82));
+  --nyahr-rh-border-subtle: var(--nyahr-theme-border-subtle, #1c2635);
+  --nyahr-rh-border: var(--nyahr-theme-border, #27364a);
+  --nyahr-rh-border-strong: var(--nyahr-theme-border-strong, #394e6a);
+  --nyahr-rh-ink-bright: var(--nyahr-theme-ink-bright, #f3f7fc);
+  --nyahr-rh-text: var(--nyahr-theme-ink, #e4ecf6);
+  --nyahr-rh-ink-secondary: var(--nyahr-theme-ink-secondary, #9fb0c5);
+  --nyahr-rh-text-muted: var(--nyahr-theme-ink-muted, #697b92);
+  --nyahr-rh-accent: var(--nyahr-theme-accent, #38bdf8);
+  --nyahr-rh-accent-bright: var(--nyahr-theme-accent-bright, #7dd3fc);
+  --nyahr-rh-accent-soft: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.14));
+  --nyahr-rh-accent-border: var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.48));
+  --nyahr-rh-accent-glow: var(--nyahr-theme-accent-glow, rgba(56, 189, 248, 0.28));
+  --nyahr-rh-accent-ink: var(--nyahr-theme-bg-void, #070b11);
+  --nyahr-rh-brass: var(--nyahr-theme-brass-bright, #f2c56b);
+  --nyahr-rh-brass-core: var(--nyahr-theme-brass, #e0a43b);
+  --nyahr-rh-brass-soft: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.15));
+  --nyahr-rh-brass-border: var(--nyahr-theme-brass-border, rgba(224, 164, 59, 0.46));
+  --nyahr-rh-emerald: var(--nyahr-theme-emerald, #34d399);
+  --nyahr-rh-emerald-soft: color-mix(in srgb, var(--nyahr-theme-emerald, #34d399) 14%, transparent);
+  --nyahr-rh-emerald-border: color-mix(in srgb, var(--nyahr-theme-emerald, #34d399) 46%, transparent);
+  --nyahr-rh-crimson: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 68%, #ffffff);
+  --nyahr-rh-crimson-soft: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 16%, transparent);
+  --nyahr-rh-crimson-border: color-mix(in srgb, var(--nyahr-theme-crimson, #ef4444) 50%, transparent);
+  --nyahr-rh-violet: var(--nyahr-theme-violet, #a78bfa);
+  --nyahr-rh-violet-soft: color-mix(in srgb, var(--nyahr-theme-violet, #a78bfa) 16%, transparent);
+  --nyahr-rh-code-bg: var(--nyahr-theme-bg-input, #090e15);
+  --nyahr-rh-code-text: var(--nyahr-theme-brass-bright, #f2c56b);
+  --nyahr-rh-mark-bg: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.28));
+  --nyahr-rh-mark-ink: var(--nyahr-theme-ink-bright, #f3f7fc);
+  --nyahr-rh-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--nyahr-theme-border, #27364a);
+  --nyahr-rh-font-ui: var(--nyahr-theme-font-ui, "Chakra Petch", "Inter", "Microsoft YaHei UI", sans-serif);
+  --nyahr-rh-font-body: var(--nyahr-theme-font-body, "Inter", "Microsoft YaHei UI", sans-serif);
+  --nyahr-rh-font-mono: var(--nyahr-theme-font-mono, "JetBrains Mono", "Cascadia Mono", Consolas, monospace);
+  --nyahr-rh-scroll-track: var(--nyahr-theme-bg-void, #070b11);
+  --nyahr-rh-scroll-thumb: var(--nyahr-theme-border-strong, #394e6a);
+  --nyahr-rh-scroll-thumb-hover: var(--nyahr-theme-accent, #38bdf8);
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-toolbar,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-picker-bar,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-cm-bar {
+  background: linear-gradient(
+    180deg,
+    var(--nyahr-theme-bg-panel, #131b26) 0%,
+    var(--nyahr-theme-bg-deep, #0b1017) 100%
+  ) !important;
+  border: 1px solid var(--nyahr-theme-border-strong, #394e6a) !important;
+  border-left: 3px solid var(--nyahr-theme-accent, #38bdf8) !important;
+  color: var(--nyahr-theme-ink, #e4ecf6) !important;
+  border-radius: 4px;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-picker-bar {
+  padding: 5px 7px;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-toolbar .nyahr-rh-ctx-chip {
+  background: var(--nyahr-theme-bg-input, #090e15) !important;
+  border: 1px solid var(--nyahr-theme-border, #27364a) !important;
+  color: var(--nyahr-theme-ink-secondary, #9fb0c5) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-toolbar .nyahr-rh-tool-btn,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-cm-bar .nyahr-rh-mini-btn {
+  background: linear-gradient(
+    180deg,
+    var(--nyahr-theme-bg-elevated, #182230) 0%,
+    var(--nyahr-theme-bg-panel, #131b26) 100%
+  ) !important;
+  border: 1px solid var(--nyahr-theme-border-strong, #394e6a) !important;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-toolbar .nyahr-rh-tool-btn:hover,
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-cm-bar .nyahr-rh-mini-btn:hover {
+  background: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.14)) !important;
+  border-color: var(--nyahr-theme-accent, #38bdf8) !important;
+  color: var(--nyahr-theme-accent-bright, #7dd3fc) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-search-input {
+  background: var(--nyahr-theme-bg-input, #090e15) !important;
+  border: 1px solid var(--nyahr-theme-border-strong, #394e6a) !important;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-picker-bar button.nyahr-rh-picker-add-btn {
+  background: var(--nyahr-theme-accent, #38bdf8) !important;
+  border: 1px solid var(--nyahr-theme-accent, #38bdf8) !important;
+  color: var(--nyahr-theme-bg-void, #070b11) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-rule-picker-bar button.nyahr-rh-picker-add-btn:hover {
+  background: var(--nyahr-theme-accent-bright, #7dd3fc) !important;
+  border-color: var(--nyahr-theme-accent-bright, #7dd3fc) !important;
+  color: var(--nyahr-theme-bg-void, #070b11) !important;
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-field-trigger {
+  background: var(--nyahr-theme-bg-elevated, #182230);
+  border-color: var(--nyahr-theme-border-strong, #394e6a);
+  color: var(--nyahr-theme-accent-bright, #7dd3fc);
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-field-trigger:hover {
+  background: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.14));
+  border-color: var(--nyahr-theme-accent, #38bdf8);
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-modal-backdrop {
+  background: rgba(6, 10, 16, 0.72);
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-modal {
+  border-color: var(--nyahr-theme-border-strong, #394e6a);
+  box-shadow:
+    0 20px 52px rgba(0, 0, 0, 0.72),
+    0 0 0 1px var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.48));
+}
+
+body.nyahr-ui-active:not(.nyahr-ui-accent-blue-archive) .nyahr-rh-tpl-code {
+  border-left: 3px solid var(--nyahr-theme-accent, #38bdf8);
+}
+
+/* ---------- Standalone Grouped Settings Panel Fallback (Base & Dark Tactical) ---------- */
+.nyahr-rh-gsp-app .window-content {
+  padding: 0;
+  overflow: hidden;
+  background: var(--nyahr-theme-bg-chassis, #1e2028);
+  color: var(--nyahr-theme-ink, #e5e9f0);
+}
+
+.nyahr-rh-gsp-root,
+.nyahr-rh-gsp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+  font-family: var(--nyahr-theme-font-ui, inherit);
+}
+
+.nyahr-rh-gsp-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nyahr-theme-border, #323c4e);
+  background: var(--nyahr-theme-bg-panel, #242834);
+}
+
+.nyahr-rh-gsp-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+.nyahr-rh-gsp-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--nyahr-theme-ink-secondary, #a8b3c4);
+}
+
+.nyahr-rh-gsp-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.nyahr-rh-gsp-nav {
+  width: 176px;
+  flex-shrink: 0;
+  padding: 10px 8px;
+  border-right: 1px solid var(--nyahr-theme-border-subtle, #2b3242);
+  background: var(--nyahr-theme-bg-deep, #181a22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nyahr-rh-gsp-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nyahr-theme-ink-secondary, #b8c2d2);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nyahr-rh-gsp-tab:hover {
+  background: var(--nyahr-theme-bg-hover, #283042);
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+.nyahr-rh-gsp-tab.is-active {
+  background: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.16));
+  border-color: var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.45));
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+.nyahr-rh-gsp-pane {
+  flex: 1;
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nyahr-rh-gsp-tab-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nyahr-theme-ink-secondary, #a8b3c4);
+}
+
+.nyahr-rh-gsp-section {
+  border: 1px solid var(--nyahr-theme-border-subtle, #2b3242);
+  border-radius: 8px;
+  background: var(--nyahr-theme-bg-panel, #242834);
+  padding: 12px 14px;
+}
+
+.nyahr-rh-gsp-section-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+  border-bottom: 1px solid var(--nyahr-theme-border-subtle, #2b3242);
+  padding-bottom: 6px;
+}
+
+.nyahr-rh-gsp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nyahr-rh-gsp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--nyahr-theme-border-subtle, rgba(255, 255, 255, 0.06));
+}
+
+.nyahr-rh-gsp-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.nyahr-rh-gsp-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.nyahr-rh-gsp-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+.nyahr-rh-gsp-hint {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--nyahr-theme-ink-muted, #8e9bb0);
+}
+
+.nyahr-rh-gsp-lock {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--nyahr-theme-brass-dim, rgba(217, 169, 64, 0.16));
+  color: var(--nyahr-theme-brass-bright, #f0c96b);
+}
+
+.nyahr-rh-gsp-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nyahr-rh-gsp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nyahr-rh-gsp-state {
+  min-width: 28px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nyahr-theme-ink-secondary, #b8c2d2);
+}
+
+.nyahr-rh-gsp-range-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nyahr-rh-gsp-range-val {
+  min-width: 28px;
+  text-align: right;
+  font-family: var(--nyahr-theme-font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+.nyahr-rh-gsp-select,
+.nyahr-rh-gsp-input {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--nyahr-theme-border, #39455a);
+  background: var(--nyahr-theme-bg-input, #161922);
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+  font-size: 12.5px;
+}
+
+.nyahr-rh-gsp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--nyahr-theme-border, #323c4e);
+  background: var(--nyahr-theme-bg-panel, #242834);
+}
+
+.nyahr-rh-gsp-note {
+  font-size: 11.5px;
+  color: var(--nyahr-theme-ink-muted, #8e9bb0);
+}
+
+.nyahr-rh-gsp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nyahr-rh-gsp-btn {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--nyahr-theme-border, #39455a);
+  background: var(--nyahr-theme-bg-elevated, #2a3142);
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nyahr-rh-gsp-btn:hover:not(:disabled) {
+  background: var(--nyahr-theme-bg-hover, #343d52);
+  border-color: var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.5));
+}
+
+.nyahr-rh-gsp-btn.is-primary {
+  background: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.22));
+  border-color: var(--nyahr-theme-accent, #38bdf8);
+  color: var(--nyahr-theme-ink-bright, #f3f7fc);
+}
+
+/* ============================================================================
+ * Light Mode
+ * Root-scoped under html body.nyahr-ui-active.nyahr-ui-accent-blue-archive
+ *
+ * Invariants:
+ *  - Airy light surfaces (#f2f6fa chassis, #ffffff cards/inputs/code, #eaf4fb chips/bars, #e2f5ff hover)
+ *  - WCAG >= 4.5:1 text (#1d3552 bright, #2d4664 primary, #4c5866 secondary, #5e7184 muted)
+ *  - Deep semantic inks on light surfaces (#0b6fa8, #8a5a00, #0d7a4c, #b8252e, #466397)
+ *  - Clickable buttons strictly limited to BA 4 colors:
+ *      Cyan (#72daff), Pale Blue (#eaf4ff), White (#ffffff), Yellow (#ffd340)
+ *  - Navy (#2d4c72) reserved for text, borders, structural markers, and disabled states
+ *  - Zero purple UI; FontAwesome icon fonts guarded; zero backdrop-filter / infinite animations
+ * ============================================================================ */
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-popover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-backdrop,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-textarea {
+  --nyahr-rh-bg: #f2f6fa;
+  --nyahr-rh-bg-elev: #ffffff;
+  --nyahr-rh-bg-subtle: #eaf4fb;
+  --nyahr-rh-bg-hover: #e2f5ff;
+  --nyahr-rh-bg-input: #ffffff;
+  --nyahr-rh-bg-glass: rgba(23, 43, 64, 0.36);
+  --nyahr-rh-border-subtle: #dde8f0;
+  --nyahr-rh-border: #c2d7e5;
+  --nyahr-rh-border-strong: #92b6cd;
+  --nyahr-rh-ink-bright: #1d3552;
+  --nyahr-rh-text: #2d4664;
+  --nyahr-rh-ink-secondary: #4c5866;
+  --nyahr-rh-text-muted: #5e7184;
+  --nyahr-rh-accent: #0b6fa8;
+  --nyahr-rh-accent-bright: #095a8a;
+  --nyahr-rh-accent-soft: #e2f5ff;
+  --nyahr-rh-accent-border: #72b8d8;
+  --nyahr-rh-accent-glow: rgba(114, 218, 255, 0.42);
+  --nyahr-rh-accent-ink: #1d3552;
+  --nyahr-rh-brass: #8a5a00;
+  --nyahr-rh-brass-soft: #fff9e6;
+  --nyahr-rh-brass-border: #d4a310;
+  --nyahr-rh-emerald: #0d7a4c;
+  --nyahr-rh-emerald-soft: #eaf9f2;
+  --nyahr-rh-emerald-border: #68b894;
+  --nyahr-rh-crimson: #b8252e;
+  --nyahr-rh-crimson-soft: #fff2f3;
+  --nyahr-rh-crimson-border: #dc898e;
+  --nyahr-rh-violet: #466397;
+  --nyahr-rh-violet-soft: rgba(70, 99, 151, 0.14);
+  --nyahr-rh-code-bg: #eaf4fb;
+  --nyahr-rh-code-text: #466397;
+  --nyahr-rh-mark-bg: rgba(255, 211, 64, 0.56);
+  --nyahr-rh-mark-ink: #1d3552;
+  --nyahr-rh-shadow: 0 16px 40px rgba(23, 43, 64, 0.22), 0 2px 8px rgba(45, 76, 114, 0.12);
+  --nyahr-rh-font-ui: var(--nyahr-theme-font-ui, "BA Rounded", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --nyahr-rh-font-body: var(--nyahr-theme-font-body, "BA Rounded", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --nyahr-rh-font-mono: var(--nyahr-theme-font-mono, "JetBrains Mono", "Cascadia Mono", Consolas, monospace);
+  --nyahr-rh-scroll-track: #e4eff5;
+  --nyahr-rh-scroll-thumb: #80cbe8;
+  --nyahr-rh-scroll-thumb-hover: #48b8e6;
+}
+
+/* Guard FontAwesome icon fonts inside BA Light Rule Helper surfaces (Foundry v14 FA7 + v13 FA6 + FA5 Pro/Free + legacy fab/fad) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-popover :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger :is(.icon, [class*="fa-"]):not(.fa-brands):not(.fab):not(.fa-duotone):not(.fad) {
+  font-family: var(--fa-style-family-classic, var(--fa-family-classic, "Font Awesome 7 Pro")), "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Pro", "Font Awesome 5 Free";
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-popover :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status :is(.fa-duotone, .fad),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger :is(.fa-duotone, .fad) {
+  font-family: var(--fa-style-family-duotone, var(--fa-family-duotone, "Font Awesome 7 Duotone")), "Font Awesome 7 Duotone", "Font Awesome 6 Duotone", "Font Awesome 5 Duotone";
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-popover :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status :is(.fa-brands, .fab),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger :is(.fa-brands, .fab) {
+  font-family: var(--fa-style-family-brands, var(--fa-family-brands, "Font Awesome 7 Brands")), "Font Awesome 7 Brands", "Font Awesome 6 Brands", "Font Awesome 5 Brands";
+}
+
+/* BA Light: Popover & Modal Chassis */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-backdrop {
+  background: rgba(23, 43, 64, 0.36);
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-popover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-search-dropdown {
+  background: #f2f6fa;
+  color: #2d4664;
+  border: 1px solid #92b6cd;
+  box-shadow: 0 16px 40px rgba(23, 43, 64, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.80) inset;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-pop-header,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-pop-footer,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-header,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-footer {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-header {
+  border-top: 3px solid #72daff;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-pop-title,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-title,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-title-group {
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-title-group i {
+  color: #0b6fa8;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-pop-count,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-target,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-hint,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-empty {
+  color: #5e7184;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-pop-cats,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-controls {
+  background: #f2f6fa;
+  border-bottom-color: #c2d7e5;
+}
+
+/* BA Light: Item Sheet Injected Toolbar, Picker Bar & CM6 Bar */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar {
+  background: #eaf4fb !important;
+  border: 1px solid #c2d7e5 !important;
+  border-left: 4px solid #72daff !important;
+  color: #2d4664 !important;
+  border-radius: 6px;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar {
+  padding: 6px 8px;
+}
+
+/* Structural non-clickable Brand Pill (Navy structural marker — never a button) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-brand-pill {
+  background: #2d4c72;
+  color: #ffffff;
+  border: 1px solid #1d3552;
+  box-shadow: inset 3px 0 0 #72daff;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar .nyahr-rh-ctx-chip {
+  background: #ffffff !important;
+  border: 1px solid #c2d7e5 !important;
+  color: #4c5866 !important;
+}
+
+/* BA Light: Clickable Buttons Strictly Limited to Cyan #72daff, Pale Blue #eaf4ff, White #ffffff, Yellow #ffd340 */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar .nyahr-rh-tool-btn,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar .nyahr-rh-mini-btn,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-btn-secondary,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-copy-mini,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger {
+  background: #eaf4ff !important;
+  border: 1px solid #92b6cd !important;
+  color: #1d3552 !important;
+  font-weight: 600;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar .nyahr-rh-tool-btn:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar .nyahr-rh-mini-btn:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-btn-secondary:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-copy-mini:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-field-trigger:hover {
+  background: #72daff !important;
+  border-color: #2d4c72 !important;
+  color: #1d3552 !important;
+}
+
+/* Workshop CTA Highlight Button (BA Yellow #ffd340) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar .nyahr-rh-tool-btn[data-rh-action="templates"] {
+  background: #ffd340 !important;
+  border-color: #c89d14 !important;
+  color: #1d3552 !important;
+  font-weight: 700;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-toolbar .nyahr-rh-tool-btn[data-rh-action="templates"]:hover {
+  background: #72daff !important;
+  border-color: #2d4c72 !important;
+  color: #1d3552 !important;
+}
+
+/* Primary Action Buttons (BA Cyan #72daff -> Hover Yellow #ffd340) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-btn-primary,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar button.nyahr-rh-picker-add-btn {
+  background: #72daff !important;
+  border: 1px solid #2d4c72 !important;
+  color: #1d3552 !important;
+  font-weight: 700;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-btn-primary:hover:not(:disabled),
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-picker-bar button.nyahr-rh-picker-add-btn:hover {
+  background: #ffd340 !important;
+  border-color: #c89d14 !important;
+  color: #1d3552 !important;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-btn-primary:disabled {
+  background: #dce8f2 !important;
+  border-color: #b5cad9 !important;
+  color: #5e7184 !important;
+  opacity: 0.78;
+}
+
+/* Tabs & Category Filter Chips (White #ffffff idle -> Pale Blue #eaf4ff hover -> Cyan #72daff active) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-tabs {
+  background: #ffffff;
+  border: 1px solid #c2d7e5;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tab-btn,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cat-chip {
+  background: #ffffff;
+  border: 1px solid #c2d7e5;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tab-btn:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cat-chip:hover {
+  background: #eaf4ff;
+  border-color: #72daff;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tab-btn.is-active,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cat-chip.is-active {
+  background: #72daff;
+  border-color: #2d4c72;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+/* Close Buttons (White #ffffff -> Pale Blue #eaf4ff hover) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-close,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-close {
+  background: #ffffff !important;
+  border: 1px solid #c2d7e5 !important;
+  color: #2d4c72 !important;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-close:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-close:hover {
+  background: #eaf4ff !important;
+  border-color: #2d4c72 !important;
+  color: #1d3552 !important;
+}
+
+/* BA Light: Search Inputs, Textareas & JSON Code Preview Boxes */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-search-input,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-search,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-textarea {
+  background: #ffffff !important;
+  border: 1px solid #92b6cd !important;
+  color: #1d3552 !important;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-rule-search-input:focus,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-search:focus,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-textarea:focus {
+  border-color: #2d4c72 !important;
+  box-shadow: 0 0 0 2px rgba(114, 218, 255, 0.45);
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-search-ico,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-modal-search-box i {
+  color: #466397;
+}
+
+/* Cards, Dictionary Rows, Autocomplete Rows & Picker Rows */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-card,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-dict-row {
+  background: #ffffff;
+  border: 1px solid #c2d7e5;
+  color: #2d4664;
+  box-shadow: 0 2px 6px rgba(45, 76, 114, 0.06);
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-card:hover {
+  border-color: #72b8d8;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-dict-row:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-item:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-item.is-selected,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-picker-row:hover,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-picker-row.is-selected {
+  background: #e2f5ff;
+  border-color: #72b8d8;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-name,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-zh,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-picker-zh {
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-en,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-desc,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-desc {
+  color: #4c5866;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-cat {
+  color: #0b6fa8;
+}
+
+/* JSON Code Blocks, Inline Slugs & Schema Chips */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-slug {
+  background: #eaf4fb;
+  color: #466397;
+  border: 1px solid #c2d7e5;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-tpl-code {
+  background: #ffffff;
+  color: #1d3552;
+  border: 1px solid #c2d7e5;
+  border-left: 3px solid #72daff;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-schema-chip {
+  background: #eaf4fb;
+  border: 1px solid #c2d7e5;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-mark {
+  background: rgba(255, 211, 64, 0.56);
+  color: #1d3552;
+  font-weight: 700;
+}
+
+/* Validation Bars, Lint Reports & Live Actor Value Badges (Deep High-Contrast Inks) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-live-val {
+  background: #eaf9f2;
+  border: 1px solid #68b894;
+  color: #0d7a4c;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+  color: #4c5866;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-cm-bar .nyahr-rh-json-status {
+  background: transparent;
+  border: none;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-json-status.is-ok {
+  color: #0d7a4c;
+  border-color: #68b894;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-ok {
+  background: #eaf9f2;
+  border-color: #68b894;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-ok .nyahr-rh-lint-head i {
+  color: #0d7a4c;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-warn {
+  background: #fff9e6;
+  border-color: #d4a310;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-warn .nyahr-rh-lint-head i {
+  color: #8a5a00;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-error {
+  background: #fff2f3;
+  border-color: #dc898e;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-lint-report.is-error .nyahr-rh-lint-head i {
+  color: #b8252e;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-err-line {
+  color: #b8252e;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-warn-line {
+  color: #8a5a00;
+}
+
+/* BA Light: Category Badges (WCAG >= 4.5:1 Deep Inks; Zero Purple UI — Violet Remapped to Steel-Blue) */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-gold {
+  background: rgba(255, 211, 64, 0.28);
+  border: 1px solid rgba(182, 131, 0, 0.30);
+  color: #8a5a00;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-crimson {
+  background: rgba(184, 37, 46, 0.11);
+  border: 1px solid rgba(184, 37, 46, 0.24);
+  color: #b8252e;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-orange {
+  background: rgba(194, 88, 12, 0.12);
+  border: 1px solid rgba(194, 88, 12, 0.26);
+  color: #9a4406;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-emerald {
+  background: rgba(13, 122, 76, 0.12);
+  border: 1px solid rgba(13, 122, 76, 0.26);
+  color: #0d7a4c;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-teal {
+  background: rgba(11, 102, 96, 0.12);
+  border: 1px solid rgba(11, 102, 96, 0.26);
+  color: #0b6660;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-sky {
+  background: rgba(114, 218, 255, 0.26);
+  border: 1px solid rgba(11, 111, 168, 0.26);
+  color: #0b6fa8;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-violet {
+  background: rgba(70, 99, 151, 0.14);
+  border: 1px solid rgba(70, 99, 151, 0.30);
+  color: #2d4c72;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-cyan {
+  background: rgba(114, 218, 255, 0.28);
+  border: 1px solid rgba(10, 99, 128, 0.26);
+  color: #0a6380;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-amber {
+  background: rgba(255, 211, 64, 0.26);
+  border: 1px solid rgba(182, 131, 0, 0.30);
+  color: #8a5a00;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-color-rose {
+  background: rgba(184, 37, 46, 0.11);
+  border: 1px solid rgba(184, 37, 46, 0.24);
+  color: #a81c38;
+}
+
+/* ---------- Light Theme Light: Standalone Grouped Settings Panel ---------- */
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-app .window-content,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-shell {
+  background: #f2f6fa;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-header,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-footer {
+  background: #ffffff;
+  border-color: #c2d7e5;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-title,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-section-title,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-label,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-range-val {
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-subtitle,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-tab-desc,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-hint,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-note,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-state {
+  color: #4c5866;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-nav {
+  background: #eaf4fb;
+  border-right-color: #c2d7e5;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-tab {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-tab:hover {
+  background: #eaf4ff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-tab.is-active {
+  background: #72daff;
+  border-color: #0b6fa8;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-section {
+  background: #ffffff;
+  border-color: #c2d7e5;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-section-title,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-row {
+  border-color: #d8e6f0;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-select,
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-input {
+  background: #ffffff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-lock {
+  background: #ffd340;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-btn {
+  background: #eaf4ff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #0b6fa8;
+  color: #1d3552;
+}
+
+html body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-rh-gsp-btn.is-primary {
+  background: #72daff;
+  border-color: #0b6fa8;
+  color: #1d3552;
+}

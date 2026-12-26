@@ -1,0 +1,186 @@
+{
+  "NYAHR_RULE_HELPER": {
+    "Title": "PF2e 规则元素双语辅助",
+    "Hub": {
+      "ShortName": "规则元素助手",
+      "Actions": {
+        "OpenWorkshop": "打开规则工坊",
+        "HealthCheck": "健康检查"
+      }
+    },
+    "Settings": {
+      "Enabled": {
+        "Name": "启用规则元素智能补全",
+        "Hint": "在 PF2e 物品卡的规则标签页中启用中英双语自动补全浮层（Selector、@变量、{}注入、谓语、伤害类型与专属字段）。"
+      },
+      "BilingualRuleSelect": {
+        "Name": "新增规则下拉框双语化与快捷搜索",
+        "Hint": "在底部“添加规则元素”下拉框中同时显示中文名与英文 Key，并提供中英模糊搜索输入框。"
+      },
+      "EnableJsonAssist": {
+        "Name": "启用 JSON 源码编辑补全与实时校验",
+        "Hint": "在单条规则的原始 JSON 文本框与 CodeMirror 6 代码编辑器中启用 Schema 字段补全与实时语法校验栏。"
+      },
+      "EnableWorkshopBar": {
+        "Name": "显示规则工坊工具栏",
+        "Hint": "在物品卡规则标签页顶部显示“模板速插 / 词典速查 / 规则自检”工具栏。"
+      },
+      "EnableLiveActorScan": {
+        "Name": "动态读取角色实时 RollData 与 RollOptions",
+        "Hint": "自动从当前物品所属角色（或场景中已选中的指示物）读取真实数值路径、自定义学识、打击与实时谓语词条。"
+      },
+      "MaxSuggestions": {
+        "Name": "补全列表最大展示条数",
+        "Hint": "单次下拉浮层最多渲染的候选词条数量（建议 12–40）。"
+      }
+    },
+    "SettingsMenu": {
+      "Name": "规则辅助设置",
+      "Label": "打开分组设置面板",
+      "Hint": "在分组面板中统一配置自动补全、规则选择器、JSON 校验与实时扫描选项。",
+      "WindowTitle": "PF2e 规则元素辅助设置",
+      "WindowSubtitle": "统一配置自动补全、规则选择器、JSON 辅助与角色实时扫描。"
+    },
+    "SettingsPanel": {
+      "Tabs": {
+        "Editing": "编辑与工具栏",
+        "Suggestions": "候选与扫描"
+      },
+      "TabDesc": {
+        "Editing": "控制自动补全浮层、新增规则双语选择器、JSON 校验与规则工坊工具栏。",
+        "Suggestions": "控制角色实时 RollData 扫描与候选列表展示条数。"
+      },
+      "Sections": {
+        "CoreAssist": "规则编辑功能",
+        "CatalogScan": "实时词库与展示"
+      },
+      "AutoSaveNote": "修改后会立即保存。",
+      "ResetTab": "重置当前页",
+      "ResetAll": "全部恢复默认",
+      "Done": "完成",
+      "StateOn": "开启",
+      "StateOff": "关闭",
+      "GmOnly": "仅 GM 可修改"
+    },
+    "Modes": {
+      "Default": "PF2e 规则补全",
+      "Selector": "选择器 (Selector)",
+      "BaseSpeedSelector": "基础速度类型 (BaseSpeed)",
+      "SenseSelector": "感官类型 (Sense)",
+      "Formula": "数值变量与公式 (@ / {})",
+      "Predicate": "谓语词条与逻辑 (Predicate)",
+      "DamageType": "伤害类型 (Damage Type)",
+      "IwrType": "抗力/弱点/免疫类型 (IWR)",
+      "AelPath": "角色数据路径 (ActiveEffectLike)",
+      "ItemAltProperty": "物品改造属性 (ItemAlteration)",
+      "DamageAltProperty": "伤害改造属性 (DamageAlteration)",
+      "AdjustStrikeProperty": "打击调整属性 (AdjustStrike)",
+      "ItemType": "物品类型 (itemType)",
+      "AelMode": "修改模式 (mode)",
+      "Phase": "执行阶段 (phase)",
+      "ModifierType": "调整值类型 (type)",
+      "Uuid": "世界与合集 UUID",
+      "Trait": "PF2e 特征 (Trait)",
+      "NoteText": "笔记内联与动态注入",
+      "StringInjection": "动态字符串注入 ({...})",
+      "JsonCode": "规则 JSON 字段 (Schema)",
+      "TriggerAtNote": "@ 内联语法与变量",
+      "TriggerAtFormula": "@ 数值变量与公式",
+      "TriggerBrace": "{...} 动态字符串注入",
+      "SchemaFields": "{ruleKey} · Schema 字段"
+    },
+    "Workshop": {
+      "ModalTitle": "PF2e 规则元素双语工坊",
+      "TabTemplates": "模板工坊",
+      "TabDictionary": "双语词典",
+      "SearchPlaceholder": "支持中英文关键词或拼音首字母搜索（如：伤害 / damage / 措手不及 / 开关 / @item）...",
+      "FooterHint": "提示：点击任意词条可一键复制标准英文；模板支持直接一键写入当前物品卡",
+      "TargetItem": "当前物品：{name}",
+      "TargetItemReadOnly": "当前物品：{name}（只读）",
+      "NoTargetItem": "未绑定物品",
+      "InsertTemplateTitle": "直接追加此模板到当前物品的规则元素列表",
+      "InsertTemplateReadOnlyTitle": "当前物品为只读状态",
+      "DictTabs": {
+        "Selectors": "选择器 Selector",
+        "AtVars": "@ 数值变量",
+        "Injections": "{} 字符串注入",
+        "Predicates": "谓语 Predicate",
+        "Damage": "伤害与抗性",
+        "Paths": "AEL 路径与改造",
+        "Rules": "40+ 规则 Schema"
+      }
+    },
+    "Validation": {
+      "JsonSyntaxError": "JSON 语法错误：{error}",
+      "MustBeObject": "规则元素必须是一个 JSON 对象",
+      "RootMustBeObject": "规则元素根节点必须是对象 `{ ... }`",
+      "MissingKey": "缺少必填字段 \"key\"（规则元素类型）",
+      "UnknownKeySuggestion": "未识别的规则类型 key: \"{key}\"（是不是想写 \"{suggestion}\"？）",
+      "UnknownKey": "未识别的规则类型 key: \"{key}\"",
+      "PredicateMustBeArray": "\"predicate\" 必须是数组（例如 [\"target:condition:off-guard\"]）",
+      "FlatModifierMissingSelector": "FlatModifier 缺少有效的 \"selector\"（选择器）",
+      "FlatModifierMissingValue": "FlatModifier 缺少 \"value\"（数值或公式）",
+      "DamageTypeUseBraces": "damageType 应使用字符串注入 \"{...}\" 而非数值前缀 \"@...\"",
+      "MissingField": "{key} 缺少 \"{field}\"",
+      "SelectorUseBraces": "selector 中如需注入物品 ID 请使用 \"{item|_id}-damage\"，而非 \"@\"",
+      "UnknownFieldSuggestion": "未知字段 \"{field}\"（{key} 可能是 \"{suggestion}\"？）",
+      "UnknownField": "未知字段 \"{field}\" 不在 {key} 当前 Schema 中",
+      "InvalidChoice": "字段 \"{field}\" 的值 \"{value}\" 不在允许列表 [{choices}] 中"
+    },
+    "UI": {
+      "WorkshopBtn": "模板工坊",
+      "DictBtn": "词典速查",
+      "LintBtn": "规则自检",
+      "SearchRulePlaceholder": "中英模糊搜索规则元素（如 固定 / flat / 伤害 / 开关 / 抗性）...",
+      "NoMatches": "未找到匹配的词条",
+      "FooterHint": "↑↓ 选择 · Enter / Tab 填入 · Esc 关闭 · Ctrl+Space 手动唤出",
+      "BrowseAll": "浏览候选",
+      "CopySuccess": "已复制到剪贴板：{text}",
+      "CopyFailed": "无法访问剪贴板，请手动选中复制。",
+      "InsertSuccess": "已插入规则模板：{name}",
+      "InsertFailed": "插入模板失败：{error}",
+      "ReadOnlyNotice": "当前物品为只读状态，仅可复制 JSON，无法直接写入。",
+      "LintAllOk": "共检查 {count} 条规则元素，全部通过 PF2e Schema 校验！",
+      "LintSummary": "共检查 {count} 条规则：{errors} 处错误，{warnings} 处提示",
+      "LiveValuePrefix": "当前值",
+      "WorkshopTitle": "PF2e 规则元素模板工坊",
+      "DictTitle": "PF2e 规则元素双语速查词典",
+      "InsertBtn": "一键插入",
+      "CopyJsonBtn": "复制 JSON",
+      "CopySlugBtn": "复制",
+      "CopyKeyBtn": "复制 Key",
+      "CloseBtn": "关闭",
+      "AllCategory": "全部",
+      "EmptyPopoverMatch": "未找到匹配「{query}」的词条，可换用中文同义词或英文关键词",
+      "AddRuleBtn": "添加",
+      "AddRuleBtnTitle": "直接添加此规则元素到当前物品",
+      "NoMatchingRules": "未找到匹配的规则元素",
+      "NoMatchingRulesQuery": "未找到匹配「{query}」的规则元素",
+      "NoMatchingTemplatesQuery": "没有找到匹配「{query}」的规则模板",
+      "NoMatchingEntriesQuery": "未找到匹配「{query}」的词条",
+      "BrandPill": "规则智编",
+      "LiveLinked": "实时联动：{actor}",
+      "AutocompleteReady": "中英双语智能补全已就绪",
+      "CtxChipTitle": "字段内直接输入中/英文或 @ / { 自动弹出补全，按 Ctrl+Space 手动唤出",
+      "WorkshopBtnTitle": "打开高频 PF2e 规则元素模板库并一键插入",
+      "DictBtnTitle": "浏览全部 PF2e 选择器、@变量、{}注入、谓语与 40 种规则元素双语速查",
+      "LintBtnTitle": "立即体检当前物品上的全部规则元素",
+      "FieldHintFormula": "点击浏览 @ 变量与公式（或直接输入 @ / {，快捷键 Ctrl+Space）",
+      "FieldHintPredicate": "点击浏览常用谓语与角色实时 RollOptions（支持中英文，快捷键 Ctrl+Space）",
+      "FieldHintGeneric": "点击浏览中英双语候选词条（快捷键 Ctrl+Space）",
+      "FieldHintTagify": "点击展开全部中英双语可选词条（也可直接输入中英文或按 Ctrl+Space）",
+      "CmSuggestBtn": "补全",
+      "CmSuggestTitle": "唤出中英补全 (Ctrl+Space)",
+      "CmFormatBtn": "格式化",
+      "CmFormatTitle": "自动美化缩进当前 JSON",
+      "CmDictBtn": "词典",
+      "CmDictTitle": "打开 PF2e 双语速查词典",
+      "CmFormatError": "无法格式化：JSON 存在语法错误 ({error})",
+      "SchemaValidBar": "Schema 校验通过{ruleSuffix} · 输入引号内文字或 @ / { 自动补全，Ctrl+Space 手动唤出",
+      "LintNoRules": "当前物品暂无规则元素，可点击「模板工坊」快速插入。",
+      "LintErrorTag": "[错误]",
+      "LintWarningTag": "[提示]",
+      "UnnamedRule": "未命名规则"
+    }
+  }
+}
